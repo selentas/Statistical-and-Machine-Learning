@@ -1,0 +1,73 @@
+---
+## Part 7: AI Methodology Appendix
+
+Document at least **3 AI interactions** using the P.R.I.M.E. framework.
+
+---
+
+### AI Interaction 1 — Missing Data Framework
+
+**Prep:** I uploaded the dataset and found zero missing values, but wasn't sure how to apply the Chapter 1 MCAR/MAR/MNAR framework when there is no missingness to classify.
+
+**Request:** "I have a synthetic healthcare CSV with 55,500 rows and 0 missing values. How should I apply the MCAR/MAR/MNAR framework from class when there are no NaNs? What should I write in my missing data strategy?"
+
+**Iterate:** The AI explained that MCAR is the correct classification when the data-generating process does not simulate missingness — the absence of missing data is itself informative about the mechanism. It suggested noting this explicitly so a grader can see the framework was applied, not skipped. I followed up: *"What is the one-sentence strategy statement?"* and received a template I adapted.
+
+**Mechanism Check:** Re-read the Ch. 1 definitions: MCAR = missingness probability is unrelated to any variable (observed or unobserved). A synthetic dataset with no designed missingness satisfies this by construction.
+
+**Evaluate:** Accepted the MCAR classification and the strategy sentence structure. Rejected the AI's additional suggestion to run Little's MCAR test (mathematically undefined with zero missing values). Wrote the final markdown cell myself using the AI's framework as a guide.
+
+---
+
+### AI Interaction 2 — Interpreting Near-Zero R²
+
+**Prep:** After fitting both models, I got R² ≈ 0.001 and RMSE ≈ $14,100, which was nearly equal to the target's standard deviation of $14,183. I needed help determineing if this was a modeling mistake or a data problem before writing the recommendation.
+
+**Request:** "My Random Forest regression on a synthetic healthcare billing dataset gets R^2 = 0.001. The RMSE is almost exactly equal to the standard deviation of the target. Why is this happening and how should I frame it in a class report?"
+
+**Iterate:** The AI correctly identified this as a data-generating process problem: if billing was drawn from a uniform distribution independent of features, no algorithm can achieve above-null performance. It recommended computing the null model RMSE explicitly (y_train.std()) and comparing it to my model RMSE to demonstrate the issue quantitatively. I did this and confirmed the match.
+
+**Mechanism Check:** Computed y.std() = $14,183 in the notebook. My Random Forest test RMSE = $14,096 ≈ std. Added this comparison to the Complication section of the recommendation to make the argument concrete.
+
+**Evaluate:** Accepted the diagnosis and the null-model comparison approach. Rejected the AI's suggestion to try XGBoost or gradient boosting — no additional signal exists to capture regardless of algorithm complexity. Wrote the Complication section myself using the AI's diagnosis as evidence.
+
+---
+### AI Interaction 3 — Issues Running VS Code
+
+**Prep:** I had a persisting issue with the packages and there arrangment within my device. 
+
+**Request:** "These are file paths to this project, help me arrange them in a manner that can be run with "streamlit run app.py" address all potential causes of error."
+
+**Iterate:** The AI layed out a templete in how to arrange the folder and file structure. It also corrected issues with installing packages with the incorrect versions which were causing underlying issues.
+
+**Mechanism Check:** Confirmed that the contents remained unaffected as the streamlit program was able to launch.
+
+**Evaluate:** Accepted the layout provided as well as the suggested updates with the packages utlized.
+
+---
+
+### AI Interaction 4 — Recommendation Structure (SCR)
+
+**Prep:** I had all model results and needed to write the Part 5 recommendation using the SCR (Situation-Complication-Resolution) structure from Chapter 26.
+
+**Request:** "Help me structure a Situation-Complication-Resolution recommendation for a hospital billing prediction project where both models get R^2 ≈ 0. The stakeholder is a billing administrator. I need: situation, complication with a metrics table, resolution with the chosen model, uncertainty bounds, limitations, and next steps."
+
+**Iterate:** The AI produced a full SCR draft. I revised the Resolution section to be more specific about why Random Forest is preferred over Linear Regression despite similar performance. I also replaced the the vague language with the specific metrics like the $27,900 figure derived from 1.96 x CV-RMSE. Then I had it go back and refine the grammar and other details. 
+
+**Mechanism Check:** Verified the $27,900 figure: 1.96 x $14,231 (CV-RMSE) = $27,893 ≈ $27,900. Confirmed the metrics table numbers match the comparison DataFrame output from cell 3.4.
+
+**Evaluate:** Accepted the overall SCR skeleton and the limitations list structure. Substantially rewrote the Resolution and Next Steps in my own voice. Rejected the AI's suggested next step of "collecting more data" as too vague and replaced it with the specific HCUP database recommendation and the 6-month pilot framing.
+
+---
+
+### AI Interaction 5 — Generate README.md
+
+**Prep:** I had completed the project and asked AI to generate the README file to avoid not including important details that someone who is unfamiliar with this project would need. 
+
+**Request:** "Given this file, generate a README file that someone with no experience would be able to utlize to launch and fully understand this code and project."
+
+**Iterate:** The README generated was correct in all aspects and didn't need modification.
+
+**Mechanism Check:** Verifed that the contents of the README aligned with the details and properties of the project.
+
+**Evaluate:** A README file was created and upon reading it, covered all bases, so I choose to accept the full draft as the README file attached.
